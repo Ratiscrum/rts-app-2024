@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import lottie from 'lottie-web';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 type OceanElementProps = {
@@ -25,14 +24,17 @@ export default function OceanElement({
 
   useEffect(() => {
     if (lottieSource) {
-      lottie.loadAnimation({
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-expect-error
-        container: animationContainer.current,
-        renderer: 'svg',
-        loop: true,
-        autoplay: true,
-        path: lottieSource,
+      // lottie-web reads `document` on import, so it only loads in the browser.
+      import('lottie-web').then(({ default: lottie }) => {
+        lottie.loadAnimation({
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-expect-error
+          container: animationContainer.current,
+          renderer: 'svg',
+          loop: true,
+          autoplay: true,
+          path: lottieSource,
+        });
       });
     } else {
       console.log(imageSource);
